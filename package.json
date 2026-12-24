@@ -1,0 +1,15 @@
+{
+  "name": "sait-rtc-php-tools",
+  "private": true,
+  "description": "Only for working on this package: builds dist/ and runs the tests. Users do not need Node.js.",
+  "scripts": {
+    "build": "node client/build.js",
+    "test": "node --test tests/server.test.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "sait-rtc": "^0.2.0",
+    "socket.io-client": "^4.8.0",
+    "ws": "^8.18.0"
+  }
+}

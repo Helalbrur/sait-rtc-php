@@ -1,0 +1,52 @@
+#!/usr/bin/env php
+<?php
+// vendor/bin/sait-rtc init | secret | start [rtc.php]
+
+foreach ([__DIR__ . '/../../../autoload.php', __DIR__ . '/../vendor/autoload.php'] as $file) {
+    if (isset($GLOBALS['_composer_autoload_path'])) {
+        $file = $GLOBALS['_composer_autoload_path'];
+    }
+    if (is_file($file)) {
+        require_once $file;
+        break;
+    }
+}
+
+$command = $argv[1] ?? '';
+$path = $argv[2] ?? getcwd() . '/rtc.php';
+$secret = bin2hex(random_bytes(32));
+
+try {
+    if ($command === 'secret') {
+        echo $secret, PHP_EOL;
+    } elseif ($command === 'init') {
+        if (file_exists($path)) {
+            throw new RuntimeException("$path already exists");
+        }
+        file_put_contents($path, <<<PHP
+<?php
+// Settings for sait/rtc. Keep this file private: whoever has the secret can log in as anyone.
+return [
+    'secret' => '$secret',
+    'url' => 'http://localhost:6001', // the address that browsers use for the realtime server
+    'port' => 6001,
+];
+
+PHP);
+        chmod($path, 0640);
+        echo "Made $path", PHP_EOL, 'Now start the server: vendor/bin/sait-rtc start', PHP_EOL;
+    } elseif ($command === 'start') {
+        if (!is_file($path)) {
+            throw new RuntimeException("$path not found. Make it with: vendor/bin/sait-rtc init");
+        }
+        $config = Sait\Rtc\Config::read(require $path);
+        echo "The realtime server listens on {$config['host']}:{$config['port']}. Press Ctrl+C to stop.", PHP_EOL;
+        (new Sait\Rtc\Server\Server($config))->run();
+    } else {
+        echo "Use:\n  sait-rtc init     makes rtc.php with a new secret\n  sait-rtc start    starts the realtime server\n  sait-rtc secret   shows a new secret\n";
+        exit($command === '' ? 0 : 1);
+    }
+} catch (Throwable $err) {
+    fwrite(STDERR, $err->getMessage() . PHP_EOL);
+    exit(1);
+}

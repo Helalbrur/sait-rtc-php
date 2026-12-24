@@ -1,0 +1,33 @@
+{
+    "name": "sait/rtc",
+    "description": "Realtime voice calls, video calls and chat for any PHP website, with a server written in PHP",
+    "type": "library",
+    "license": "ISC",
+    "keywords": ["webrtc", "video call", "voice call", "chat", "websocket", "realtime", "laravel"],
+    "homepage": "https://github.com/Helalbrur/sait-rtc-php",
+    "authors": [{ "name": "Helal Uddin" }],
+    "require": {
+        "php": ">=7.4",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "guzzlehttp/psr7": "^2.13.4 || ^3.0",
+        "ratchet/rfc6455": "^0.4",
+        "react/event-loop": "^1.2",
+        "react/http": "^1.11.1",
+        "react/socket": "^1.12",
+        "react/stream": "^1.2"
+    },
+    "suggest": {
+        "ext-event": "For more than about 1000 connections at the same time"
+    },
+    "autoload": { "psr-4": { "Sait\\Rtc\\": "src/" } },
+    "bin": ["bin/sait-rtc"],
+    "extra": {
+        "laravel": {
+            "providers": ["Sait\\Rtc\\Laravel\\RtcServiceProvider"],
+            "aliases": { "Rtc": "Sait\\Rtc\\Laravel\\Rtc" }
+        }
+    },
+    "config": { "sort-packages": true, "platform": { "php": "7.4.33" } }
+}
