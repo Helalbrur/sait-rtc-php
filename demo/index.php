@@ -25,12 +25,12 @@ $name = $_SESSION['name'] ?? null;
   <title>sait/rtc demo</title>
   <style>
     body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1c2733; background: #f3f5f8; }
-    header, main { max-width: 1100px; margin: auto; padding: 16px; }
-    header { display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+    body > header, main { max-width: 1100px; margin: auto; padding: 16px; }
+    body > header { display: flex; gap: 12px; align-items: center; justify-content: space-between; }
     h1 { font-size: 20px; margin: 0; }
     h2 { font-size: 16px; }
     main { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
-    input, header button, main > form button { font: inherit; padding: 8px 12px; }
+    main > form input, body > header button, main > form button { font: inherit; padding: 8px 12px; }
   </style>
 </head>
 <body>

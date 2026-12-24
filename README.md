@@ -1,11 +1,24 @@
 # sait/rtc
 
+[![Latest version](https://img.shields.io/packagist/v/sait/rtc)](https://packagist.org/packages/sait/rtc)
+[![Downloads](https://img.shields.io/packagist/dt/sait/rtc)](https://packagist.org/packages/sait/rtc)
+![PHP 7.4 or newer](https://img.shields.io/badge/PHP-7.4%2B-777bb4)
+![Laravel 7 to 13](https://img.shields.io/badge/Laravel-7%20to%2013-ff2d20)
+[![License](https://img.shields.io/packagist/l/sait/rtc)](LICENSE)
+
 Realtime **voice calls, video calls and chat** (messages, images, files) for any PHP website.
 The realtime server is written in PHP, so you do not need Node.js.
+
+| Video call | Chat |
+|---|---|
+| ![A video call with buttons for microphone, camera, screen sharing and recording](docs/images/video-call.png) | ![A chat between two people](docs/images/chat.png) |
 
 - One-to-one and group calls, meetings with a code, screen sharing, recording, ringtones
 - Works with plain PHP and every framework. Laravel 7 to 13 has extra shortcuts
 - You decide who can log in and who may contact whom
+
+**Start here:** [Plain PHP](#plain-php-and-other-frameworks) · [Laravel](#laravel) · [Who may contact whom](#who-may-contact-whom) ·
+[Settings](#settings) · [Going live](#going-live) · [Problems](#problems)
 
 It has two parts, like Laravel Reverb and Echo:
 
